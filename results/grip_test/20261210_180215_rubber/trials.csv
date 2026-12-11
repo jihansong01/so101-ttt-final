@@ -1,0 +1,5 @@
+trial,cell,seconds,grasp_tries,grasp_failed,first_try,no_piece_seen,seen_out_of_reach,player_adjust,player_fix_by_hand,wrist_coarse_replans,bottom_shifts,jaw_when_held,placement_error_mm,error_x_mm,error_y_mm
+1,5,90,2,1,0,0,0,0,0,0,1,5.6,9.7,-5.0,-8.4
+2,1,117,3,2,0,0,0,0,0,1,0,5.6,11.1,9.0,-6.4
+3,3,91,1,0,1,0,1,1,0,0,1,5.6,15.1,13.5,6.9
+4,7,277,4,3,1,1,0,2,1,2,1,5.6,12.1,5.2,10.9

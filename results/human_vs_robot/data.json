@@ -1,0 +1,179 @@
+{
+ "games": [
+  {
+   "time": "2026-12-09 17:18:34",
+   "mode": "keyboard choice",
+   "robot": "O",
+   "result": "draw",
+   "board": "OXX/XXO/OOX",
+   "seconds": 281,
+   "robot_moves": 4,
+   "grasp_attempts": 3,
+   "grasp_held": 3,
+   "grasp_success": 100.0,
+   "first_try": 3,
+   "placement_errors": [],
+   "pieces": 9,
+   "human_moves": 5
+  },
+  {
+   "time": "2026-12-09 17:35:02",
+   "mode": "keyboard choice",
+   "robot": "O",
+   "result": "draw",
+   "board": "OXO/XOX/XOX",
+   "seconds": 286,
+   "robot_moves": 4,
+   "grasp_attempts": 5,
+   "grasp_held": 4,
+   "grasp_success": 80.0,
+   "first_try": 3,
+   "placement_errors": [
+    5.2,
+    9.2
+   ],
+   "pieces": 9,
+   "human_moves": 5
+  },
+  {
+   "time": "2026-12-09 17:40:40",
+   "mode": "keyboard choice",
+   "robot": "X",
+   "result": "robot wins",
+   "board": "XOX/.XO/X.O",
+   "seconds": 286,
+   "robot_moves": 4,
+   "grasp_attempts": 4,
+   "grasp_held": 1,
+   "grasp_success": 25.0,
+   "first_try": 1,
+   "placement_errors": [],
+   "pieces": 7,
+   "human_moves": 3
+  },
+  {
+   "time": "2026-12-10 13:49:33",
+   "mode": "keyboard choice",
+   "robot": "X",
+   "result": "draw",
+   "board": "XOO/OXX/XXO",
+   "seconds": 552,
+   "robot_moves": 5,
+   "grasp_attempts": 10,
+   "grasp_held": 5,
+   "grasp_success": 50.0,
+   "first_try": 3,
+   "placement_errors": [
+    12.2,
+    7.8,
+    20.3,
+    9.6
+   ],
+   "pieces": 9,
+   "human_moves": 4
+  },
+  {
+   "time": "2026-12-10 13:55:24",
+   "mode": "keyboard choice",
+   "robot": "O",
+   "result": "draw",
+   "board": "OOX/XXO/OXX",
+   "seconds": 275,
+   "robot_moves": 4,
+   "grasp_attempts": 6,
+   "grasp_held": 4,
+   "grasp_success": 66.7,
+   "first_try": 3,
+   "placement_errors": [
+    7.6,
+    14.0,
+    11.5
+   ],
+   "pieces": 9,
+   "human_moves": 5
+  },
+  {
+   "time": "2026-12-10 14:31:34",
+   "mode": "ArUco tags",
+   "robot": "O",
+   "result": "draw",
+   "board": "OXO/OXX/XOX",
+   "seconds": 239,
+   "robot_moves": 4,
+   "grasp_attempts": 4,
+   "grasp_held": 4,
+   "grasp_success": 100.0,
+   "first_try": 4,
+   "placement_errors": [
+    12.0,
+    24.8,
+    12.8
+   ],
+   "pieces": 9,
+   "human_moves": 5
+  }
+ ],
+ "totals": {
+  "robot_moves": 25,
+  "human_moves": 27,
+  "grasp_attempts": 32,
+  "grasp_held": 21,
+  "first_try": 17,
+  "seconds": 1919
+ },
+ "session": {
+  "attempts": 8,
+  "held": 2,
+  "X_attempts": 3,
+  "X_held": 1,
+  "O_attempts": 5,
+  "O_held": 1,
+  "tags": [
+   "game1-O1",
+   "game1-O7",
+   "game1-X3-r2",
+   "game1-X5"
+  ]
+ },
+ "curve": {
+  "L": [
+   0.998355507850647,
+   0.9750806093215942,
+   0.9303068518638611,
+   0.8450409173965454,
+   0.7593275308609009,
+   0.6550636291503906,
+   0.5466538071632385,
+   0.39794230461120605,
+   0.21165308356285095,
+   0.0935419350862503,
+   0.0
+  ],
+  "R": [
+   0.9985753893852234,
+   0.9838200807571411,
+   0.9490866661071777,
+   0.8817790746688843,
+   0.796492338180542,
+   0.7070560455322266,
+   0.6262674331665039,
+   0.5089167356491089,
+   0.4008972644805908,
+   0.18321755528450012,
+   0.0
+  ]
+ },
+ "fr": [
+  0.0,
+  0.1,
+  0.2,
+  0.30000000000000004,
+  0.4,
+  0.5,
+  0.6000000000000001,
+  0.7000000000000001,
+  0.8,
+  0.9,
+  1.0
+ ]
+}

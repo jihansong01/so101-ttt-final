@@ -1,0 +1,5 @@
+# Python 3.12
+lerobot[feetech]>=0.6.1,<0.7    # SOFollower arm driver (Feetech STS3215 servo bus)
+opencv-python>=4.9
+numpy>=1.26
+matplotlib>=3.8                  # plots in ttt_selfplay.py / ttt_grip_test.py / results make_plots.py

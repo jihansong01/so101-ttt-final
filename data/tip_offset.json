@@ -1,0 +1,13 @@
+{
+ "gripper_frame_xyz_m": [
+  9.999999999997511e-05,
+  0.0037818789999999793,
+  -0.0981274
+ ],
+ "old_xyz_m": [
+  -0.0079,
+  -0.000218121,
+  -0.0981274
+ ],
+ "source": "a/b photo pairs of tray_calib2 + o_calib2 (wrist turned 180 deg), 2026-12-09: map LOO 10 -> 4 mm"
+}

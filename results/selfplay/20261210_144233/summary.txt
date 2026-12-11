@@ -1,0 +1,11 @@
+Self-play summary: 10 games, 90 moves
+  no piece seen in the zone: 1
+  piece seen but out of reach: 9
+  failed grabs: 109 of 199 grasp tries (90 held)
+  first-try pickups: 62/90 moves
+  player adjustments (move pieces): 32, fixes by hand: 7
+  drops on the way: 0, wrong cell / not seen: 7
+  wrist corrections: 77 coarse re-plans, 37 bottom-check shifts
+  placement error (top camera, piece centre to cell centre): median 14.6 mm, 90th percentile 28.0 mm, max 40.5 mm
+    of which a common offset of (+0.9, -1.8) mm (partly the camera angle: piece tops stand above the board); spread around it (repeatability) median 14.9 mm, max 42.4 mm
+  time per game: median 866 s

@@ -1,0 +1,7 @@
+{
+ "a_m": 0.007667619142829365,
+ "b": -0.011073459687725593,
+ "r_min_m": 0.1615064302454122,
+ "r_max_m": 0.4293450893418832,
+ "source": "board_calib + o_calib2 touch heights (corrected fingertip model), 2026-12-09"
+}

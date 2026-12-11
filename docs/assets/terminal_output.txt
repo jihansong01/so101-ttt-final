@@ -1,0 +1,36 @@
+$ next move X -> cell 3   top camera reads: .........   (.../.../...)
+    . . .      0.00 0.00 0.01
+    . . .      0.00 0.00 0.00
+    . . .      0.00 0.00 0.00
+$ next move O -> cell 5   top camera reads: ..X......   (..X/.../...)
+    . . X      0.00 0.00 0.31
+    . . .      0.00 0.00 0.00
+    . . .      0.00 0.00 0.00
+$ next move X -> cell 4   top camera reads: ......   (..X/.O./...)
+    . . .      0.00 0.00 0.00
+    . . .      0.00 0.00 0.00
+    . O .      0.00 0.24 0.00
+$ next move O -> cell 1   top camera reads: ..XXO....   (..X/XO./...)
+    . . X      0.00 0.00 0.31
+    X O .      0.27 0.23 0.00
+    . . .      0.00 0.00 0.00
+$ next move X -> cell 9   top camera reads: O.XXO....   (O.X/XO./...)
+    O . X      0.23 0.00 0.32
+    X O .      0.27 0.23 0.00
+    . . .      0.00 0.00 0.00
+$ next move O -> cell 6   top camera reads: O.XXO...X   (O.X/XO./..X)
+    O . X      0.29 0.00 0.31
+    X O .      0.26 0.24 0.00
+    . . X      0.00 0.00 0.07
+$ next move X -> cell 7   top camera reads: O.XXOO..X   (O.X/XOO/..X)
+    O . X      0.30 0.00 0.30
+    X O O      0.26 0.24 0.23
+    . . X      0.00 0.00 0.07
+$ next move O -> cell 8   top camera reads: O.XXOOX.X   (O.X/XOO/X.X)
+    O . X      0.29 0.00 0.29
+    X O O      0.27 0.23 0.22
+    X . X      0.16 0.00 0.07
+$ next move X -> cell 2   top camera reads: O.XXOOXOX   (O.X/XOO/XOX)
+    O . X      0.29 0.00 0.30
+    X O O      0.27 0.24 0.23
+    X O X      0.15 0.23 0.07

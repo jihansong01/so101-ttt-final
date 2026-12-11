@@ -1,0 +1,16 @@
+X grip test (rubber): 4 trials
+  empty closed claw reads 1.4 (holding threshold 3.0)
+  grasp success per attempt: 40.0% (4/10)
+  first-try pickups: 50.0% | attempts per trial: 2.50 (max 4)
+  failed grabs: 6 | no piece seen: 1 | out of reach: 1 | player adjustments: 3 | fixes by hand: 1
+  wrist corrections: 3 coarse re-plans, 3 bottom-check shifts
+  jaw reading when holding: 5.6 (range 5.6-5.6)
+  placement error: median 11.6 mm, RMSE 12.2 mm (n=4)
+  time per trial: median 104 s
+Compared with the X moves of self-play run 20261210_144233 (no rubber tips, n=50):
+  grasp success per attempt 32.9% -> 40.0%
+  first-try pickups 50.0% -> 50.0%
+  attempts per move 3.04 -> 2.50
+  player adjustments per move 0.62 -> 0.75
+  placement error median 18.4 -> 11.6 mm, RMSE 20.4 -> 12.2 mm
+  time per move median 122 -> 104 s

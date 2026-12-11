@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment design & results · SO-101 tic-tac-toe</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-body">
+<main class="page">
+  <a class="back" href="../index.html">← back to the board</a>
+  <h1>Experiment design & results</h1>
+  <p>We evaluated the state estimator through the full task. The estimator is the top camera locating pieces and reading
+    the board, refined by the wrist camera for X pickups. There is no independent ground truth: placement error is
+    measured by the same top camera.</p>
+
+  <h2>1. Experiments</h2>
+  <table>
+    <tr><th>Experiment</th><th>Setup</th><th>Scale</th></tr>
+    <tr><td>Self-play</td><td>The robot plays both X and O with minimax and a random choice among equally good moves (seed = game number), so all cells get used. Every move is logged, and each game is recorded on video.</td><td>10 games, 90 moves (50 X, 40 O), 10 placements per cell</td></tr>
+    <tr><td>Human vs robot</td><td>X always moves first. A human move counts after the camera sees exactly one new piece of the human's symbol, steady for 3 s. The side is chosen by keyboard (5 games) or by ArUco tags (1 game plus a side-switch session).</td><td>6 games, 25 robot moves</td></tr>
+  </table>
+
+  <h2>2. Performance measures</h2>
+  <div class="eq">eᵢ = ‖ p̂ᵢ − c_k ‖₂ &nbsp;&nbsp; RMSE = √( (1/N) Σ eᵢ² )<br>
+    b = (1/N) Σ (p̂ᵢ − c_k) &nbsp;&nbsp; σ_r = √( (1/N) Σ ‖ (p̂ᵢ − c_k) − b ‖² ), &nbsp; RMSE² = ‖b‖² + σ_r²<br>
+    S = N_held / N_attempts &nbsp;&nbsp; F = N_first-try / N_moves &nbsp;&nbsp; A = N_verified / N_moves<br>
+    Tag score ρ = Σ P̃·R̃ (zero-mean, unit-norm patches); visible if ρ ≥ 0.75</div>
+  <p>Here p̂ᵢ is the measured piece centre and c_k the calibrated centre of the target cell.</p>
+
+  <h2>3. Self-play results</h2>
+  <table>
+    <tr><th>Metric</th><th>All</th><th>X</th><th>O</th></tr>
+    <tr><td>Grasp attempts</td><td>199</td><td>152</td><td>47</td></tr>
+    <tr><td>Grasp success rate S</td><td>45.2%</td><td>32.9%</td><td>85.1%</td></tr>
+    <tr><td>First-try success rate F</td><td>68.9% (62/90)</td><td>50.0% (25/50)</td><td>92.5% (37/40)</td></tr>
+    <tr><td>Placement error, median / mean</td><td>14.6 / 16.4 mm</td><td>18.4 / 18.9 mm</td><td>12.8 / 13.4 mm</td></tr>
+    <tr><td>Placement RMSE</td><td>18.3 mm</td><td>20.4 mm</td><td>15.3 mm</td></tr>
+    <tr><td>Bias b (x, y)</td><td>(+0.9, −1.8) mm</td><td>(+6.4, −4.2) mm</td><td>(−6.1, +1.2) mm</td></tr>
+    <tr><td>Repeatability σ_r</td><td>18.2 mm</td><td>18.9 mm</td><td>14.0 mm</td></tr>
+    <tr><td>Within 10 / 20 mm</td><td>21% / 70%</td><td>14% / 56%</td><td>30% / 88%</td></tr>
+    <tr><td>Time per move, median (max)</td><td>66 s (326 s)</td><td>122 s (326 s)</td><td>52 s (126 s)</td></tr>
+  </table>
+  <p><b>Board-state accuracy A = 83/90 = 92.2%.</b> Of the other 7 placements, 4 were read as the wrong cell and 3 were not seen; all were set right by hand.
+    All 10 games were draws, at a mean of 15.6 min per game. Out of reach: 9 cases, all X pieces on the robot-base side of the tray.</p>
+  <p>Placement accuracy is limited by spread, not by offset: the bias is about 2 mm, so almost all of the 18.3 mm RMSE is move-to-move spread.</p>
+  <img src="../assets/plots/fig1_placement_error_scatter.png" alt="Placement error scatter">
+  <img src="../assets/plots/fig2_placement_error_cdf.png" alt="Placement error CDF">
+  <img src="../assets/plots/fig4_error_by_cell.png" alt="Placement error by cell">
+  <img src="../assets/plots/fig3_per_game.png" alt="Per-game grasp attempts and first-try rate">
+  <img src="../assets/plots/fig5_grasp_attempts.png" alt="Grasp attempts per move">
+  <img src="../assets/plots/fig6_time_per_move.png" alt="Time per move">
+  <img src="../assets/plots/fig7_grasp_outcomes.png" alt="Grasp outcomes">
+
+  <h2>4. Human vs robot results</h2>
+  <table>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Outcomes</td><td>Robot 1 win, 5 draws, 0 human wins (non-loss rate 100%)</td></tr>
+    <tr><td>Grasp success S</td><td>65.6% (21 of 32)</td></tr>
+    <tr><td>First try (of held grasps)</td><td>17 of 21 (81%)</td></tr>
+    <tr><td>Placement error (n = 12)</td><td>median 11.8 mm, RMSE 13.3 mm, max 24.8 mm</td></tr>
+    <tr><td>Tag coverage read as covered</td><td>about 40% (left) and 45% (right)</td></tr>
+  </table>
+  <img src="../assets/plots/hr_fig1_grasps_per_game.png" alt="Grasps per game">
+  <img src="../assets/plots/hr_fig2_tag_score_vs_cover.png" alt="Tag score vs coverage">
+  <img src="../assets/plots/hr_fig3_placement_error.png" alt="Placement error, human games">
+  <img src="../assets/plots/hr_fig4_outcomes.png" alt="Outcomes">
+</main>
+</body>
+</html>

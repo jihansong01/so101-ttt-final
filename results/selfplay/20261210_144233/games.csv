@@ -1,0 +1,11 @@
+game,moves,result,board,seconds,first_try_rate,placement_error_mm_median,placement_error_mm_max,no_piece_seen,seen_out_of_reach,grasp_tries,grasp_failed,grasp_held,first_try_held,player_adjust,player_fix_by_hand,wrist_coarse_replans,bottom_shifts,place_placed,place_dropped,place_wrong_cell,place_not_seen,place_cell_not_empty
+1,9,draw,OXX/XOO/XOX,793,0.89,14.0,31.3,0,2,16,7,9,8,4,0,6,1,9,0,0,0,0
+2,9,draw,XXO/OOX/XOX,1282,0.67,12.6,35.6,0,3,28,19,9,6,7,1,14,6,8,0,1,0,0
+3,9,draw,OXX/XOO/XOX,861,0.56,12.1,32.6,0,1,18,9,9,5,2,0,10,3,9,0,0,0,0
+4,9,draw,XOX/XOO/OXX,1123,0.67,13.2,25.6,0,0,26,17,9,6,4,2,15,4,7,0,1,1,0
+5,9,draw,OOX/XXO/OXX,816,0.67,16.1,30.0,0,1,17,8,9,6,2,0,7,5,9,0,0,0,0
+6,9,draw,XXO/OOX/XOX,1029,0.78,12.6,30.2,0,0,21,12,9,7,3,2,5,1,7,0,2,0,0
+7,9,draw,OXO/OXX/XOX,870,0.78,16.3,28.0,1,0,18,9,9,7,3,0,7,6,9,0,0,0,0
+8,9,draw,OXO/XXO/XOX,928,0.56,19.8,28.9,0,1,21,12,9,5,3,0,3,6,9,0,0,0,0
+9,9,draw,XOX/XXO/OXO,795,0.56,18.4,40.5,0,1,16,7,9,5,2,0,6,2,9,0,0,0,0
+10,9,draw,XOX/XOX/OXO,861,0.78,12.4,28.1,0,0,18,9,9,7,2,2,4,3,7,0,0,2,0

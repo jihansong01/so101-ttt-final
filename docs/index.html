@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SO-101 plays tic-tac-toe · Tic Tac Team 14</title>
+  <meta name="description" content="A vision-guided SO-101 robot arm that plays tic-tac-toe. Slides, videos, codebook, results and bloopers.">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D SO-101 arm and tic-tac-toe board"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <h1>SO-101 plays tic-tac-toe</h1>
+    <p id="team"></p>
+  </header>
+
+  <div class="view-badge" id="viewBadge">
+    <span class="rec"></span><b>You are the top camera.</b> Drag to look around.
+  </div>
+  <button class="back-cam" id="backCam" hidden>↺ Back to the top camera</button>
+
+  <section class="hint" id="hint">
+    <p><b>1.</b> Click a red X. <b>2.</b> Click a cell. The robot places it for you, then plays its own move. Each cell holds a deliverable.</p>
+    <p class="sub">Paper tags choose the robot's side. Drag to look around, then click a camera to see what it does.</p>
+  </section>
+
+  <nav class="index" aria-label="All deliverables">
+    <button class="pill" id="indexToggle" aria-expanded="false">All deliverables ▾</button>
+    <ol id="indexList" hidden></ol>
+  </nav>
+
+  <div class="hud" aria-live="polite">
+    <div class="hud-head"><span class="dot"></span>robot log<span class="side" id="sideBadge"></span></div>
+    <pre id="log"></pre>
+  </div>
+
+  <div class="pip" id="pip" hidden>
+    <div class="pip-head"><span class="rec"></span>top camera · 640×480<span id="pipMode">click: colour mask</span></div>
+    <div class="pip-foot" id="pipBoard">.........</div>
+  </div>
+
+  <div class="bar">
+    <div class="seg" id="modeSeg" role="radiogroup" aria-label="Robot strategy"><span>robot</span>
+      <button data-mode="minimax" class="on" title="Perfect play, fixed tie-break (ttt_play.py)">Minimax</button>
+      <button data-mode="random" title="Any empty cell">Random</button></div>
+    <button class="pill" id="resetBtn">Reset board</button>
+  </div>
+
+  <div class="card" id="card" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+  <div class="loading" id="loading"><div class="spinner"></div><p id="loadingText">Loading the SO-101 (URDF, 13 meshes)…</p></div>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close" id="modalClose" aria-label="Close">×</button>
+      <p class="modal-tag" id="modalTag"></p>
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="credit">SO-101 model: <a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">TheRobotStudio/SO-ARM100</a> (Apache-2.0)</footer>
+
+  <noscript><p class="noscript">This page needs JavaScript for the 3D board. All deliverables: <a href="pages/codebook.html">codebook</a>, <a href="pages/results.html">results</a>.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="poses.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

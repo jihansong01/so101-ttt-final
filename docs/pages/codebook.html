@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codebook · SO-101 tic-tac-toe</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-body">
+<main class="page">
+  <a class="back" href="../index.html">← back to the board</a>
+  <h1>Codebook</h1>
+  <p>What each script does, what it reads and writes, and how data moves through the final system. Paths are relative to
+    the repository root. <code>.local-data/</code> holds calibration and logs and is not committed (a snapshot is in
+    <code>data/local-data-snapshot/</code>).</p>
+
+  <h2>1. System at a glance</h2>
+  <p>One Python process on one Linux PC. The devices are the top camera, the wrist camera (both USB, 640×480, V4L2) and the
+    SO-101 servo bus (USB serial, LeRobot <code>SOFollower</code>). There is no network and no learned policy.</p>
+  <table>
+    <tr><th>Link</th><th>Data</th></tr>
+    <tr><td>Top camera → PC</td><td>Colour frames, grabbed continuously by a background thread (latest frame kept)</td></tr>
+    <tr><td>Wrist camera → PC</td><td>Colour frames, same</td></tr>
+    <tr><td>Arm → PC</td><td>5 joint angles (deg) + gripper reading (<code>get_observation</code>)</td></tr>
+    <tr><td>PC → arm</td><td>6 goal positions at 30 Hz, eased, ≤ 40 deg/s, per-joint command caps (<code>send_action</code>)</td></tr>
+    <tr><td>Calibration files → PC</td><td>JSON loaded at start (section 4)</td></tr>
+    <tr><td>Player ↔ PC</td><td>Pieces on the board (seen by the top camera); Enter key after a "please move the pieces" prompt</td></tr>
+  </table>
+  <p>One turn: top frame → 9-cell board string → 3-second stability rule → minimax → cell → piece detection (table xy) →
+    IK → arm → wrist checks (X) → gripper reading (held?) → drop at the calibrated cell centre → re-read the board.</p>
+
+  <h2>2. Game and motion (final system)</h2>
+  <table>
+    <tr><th>Script</th><th>Role</th><th>Key details</th></tr>
+    <tr><td><code>scripts/ttt_play.py</code></td><td>Human vs robot, keyboard side choice</td><td>Minimax with tie-break centre → corners → edges. A human move counts when exactly one new piece of the human's symbol appears and the reading holds for 3 s (<code>STABLE_S = 3.0</code>, <code>STABLE_FRAC = 0.85</code>, <code>TAIL_S = 0.5</code>). Logs <code>games.csv</code>.</td></tr>
+    <tr><td><code>scripts/ttt_play_auto.py</code></td><td>Human vs robot, ArUco tags choose the side</td><td>Left tag only visible → robot X, right only → robot O, both or neither → pause. A change counts after 2 s. Whose turn follows from the piece count.</td></tr>
+    <tr><td><code>scripts/ttt_tags.py</code></td><td>Tag covered/visible</td><td>Zero-mean correlation of a 48×48 warped patch with the uncovered reference; visible if ρ ≥ 0.75. <code>setup</code> saves <code>tags.json</code>.</td></tr>
+    <tr><td><code>scripts/ttt_selfplay.py</code></td><td>Test mode: robot vs itself</td><td>Random choice among equally good moves (seed = game number). Writes <code>moves.csv</code>, <code>games.csv</code>, <code>summary.txt</code> and one video per game.</td></tr>
+    <tr><td><code>scripts/ttt_pick_place.py</code></td><td>One pick-and-place; <code>ArmIO</code> (cameras + arm)</td><td>Home → read board → grasp (≤ 3 tries) → carry at 12 cm → release 3 cm (X) / 4.5 cm (O) over the table → rise with the shoulder first → verify. Results: <code>PLACED</code>, <code>GRASP_MISSED</code>, <code>NO_PIECE_IN_REACH</code>, <code>DROPPED</code>, <code>WRONG_CELL</code>, <code>NOT_SEEN</code>, <code>CELL_NOT_EMPTY</code>.</td></tr>
+    <tr><td><code>scripts/ttt_board.py</code></td><td>Board reader</td><td>9 cell polygons from the 4 clicked centre-cell corners (perspective transform). Inner 60% of each cell: red &gt; 5% → X; white 6–60% → O; else empty.</td></tr>
+    <tr><td><code>scripts/ttt_top_grasp.py</code></td><td>X detection and grasp plan</td><td>Red mask in the tray; touching pieces split by erosion + watershed; leg angle fitted. Picks the X nearest <code>PREFERRED_XY</code> (median of hand-guided demos, (112, −144) mm), grips 12 mm out along a leg with the fixed finger beside it (11 mm).</td></tr>
+    <tr><td><code>scripts/ttt_top_grasp_o.py</code></td><td>O detection and grasp plan</td><td>RANSAC fixed-radius circles (21.2 mm) on the ring's lower edge (the top stands 1.5 cm high). Grips the wall facing the base; compensates the ring-to-fingertip offset at release.</td></tr>
+    <tr><td><code>scripts/ttt_wrist_leg.py</code></td><td>Wrist-camera steps (X)</td><td><code>coarse_look</code>: re-locate the X from 9.5 cm with the wrist map. <code>align</code>: match the leg line to the reference (probe 4 mm and 5 deg, then correct to 2 mm / 4 deg). <code>final_check</code>: at the bottom, leg within 90 px of the fixed finger and reaching row 380, otherwise lift, shift and retry.</td></tr>
+    <tr><td><code>scripts/ttt_kin.py</code></td><td>Kinematics</td><td>FK from the SO-101 URDF joint origins with the measured fingertip point; damped-least-squares IK; joint and wrist-roll limits (−74..+84 deg); <code>contact_z(xy)</code> table height by reach.</td></tr>
+  </table>
+
+  <h2>3. Calibration tools</h2>
+  <table>
+    <tr><th>Script</th><th>What it calibrates</th><th>How</th></tr>
+    <tr><td><code>ttt_board_calibrate.py</code></td><td>Board cells in the image</td><td>Click the 4 corners of the centre cell (web page, port 8091) → <code>board_cells.json</code>.</td></tr>
+    <tr><td><code>ttt_tray_calib.py [o|board]</code></td><td>Pixel → table maps</td><td>The arm touches a grid (5×5 in a zone, 2 per board cell) with closed fingertips 10 mm over the table; saves the measured joints, the FK fingertip position and a top photo. Two photos per point with the wrist turned 180 deg.</td></tr>
+    <tr><td><code>ttt_click_tips.py tray|o|board</code></td><td>Pixel of each touch</td><td>Click midway between the fingertips (port 8092); skip if both are not visible.</td></tr>
+    <tr><td><code>ttt_cell_targets.py</code></td><td>Cell centres in mm</td><td>Homography (<code>cv2.findHomography</code>, least squares) on the board touches; leave-one-out error printed (median 2.6 mm); writes <code>cell_targets.json</code>.</td></tr>
+    <tr><td><code>ttt_wrist_cal.py</code></td><td>Wrist pixels → claw frame</td><td>One X, 15 poses (5 positions × 3 wrist turns), no clicks; homography and X position fitted together (2.6 mm median residual).</td></tr>
+    <tr><td><code>ttt_wrist_ref.py</code></td><td>Wrist alignment reference</td><td>A person lines up the jaws on a leg at 3 cm; the leg line is recorded (<code>wrist_ref_X.json</code>).</td></tr>
+    <tr><td><code>ttt_grasp_correct.py</code> / <code>ttt_grasp_corr.py</code></td><td>Grasp corrections</td><td>Planned vs hand-corrected grasp, inverse-distance weighted. X paused with the new map, O off.</td></tr>
+  </table>
+
+  <h2>4. Data files (<code>.local-data/</code>)</h2>
+  <table>
+    <tr><th>File</th><th>Content</th></tr>
+    <tr><td><code>ttt-hardware.linux.json</code></td><td>Serial port, camera paths</td></tr>
+    <tr><td><code>lerobot-data/calibration/…/ttt_clamped_follower.json</code></td><td>The arm's servo calibration (LeRobot)</td></tr>
+    <tr><td><code>board_cells.json</code></td><td>Centre-cell corners (pixels)</td></tr>
+    <tr><td><code>board_calib/</code>, <code>tray_calib2/</code>, <code>o_calib2/</code></td><td><code>pt_NN/point.json</code> (joints, fingertip xyz) + <code>clicks.json</code>; maps are refitted from these at start</td></tr>
+    <tr><td><code>cell_targets.json</code></td><td>9 cell centres (m, robot base frame)</td></tr>
+    <tr><td><code>tip_offset.json</code></td><td>Corrected fingertip point (from the 0/180 deg photo pairs; map error 10 → 4 mm)</td></tr>
+    <tr><td><code>contact_by_reach.json</code></td><td>Table height as a + b·reach</td></tr>
+    <tr><td><code>o_calib2_shift.json</code></td><td>O-map offset (the second O pass pressed into the table)</td></tr>
+    <tr><td><code>wrist_cal_X.json</code>, <code>wrist_ref_X.json</code></td><td>Wrist map and alignment references</td></tr>
+    <tr><td><code>tags.json</code></td><td>ArUco reference patches</td></tr>
+    <tr><td><code>grasp_demos/</code>, <code>o_demos/</code></td><td>Hand-guided grasp demos, used as IK seeds and <code>PREFERRED_XY</code></td></tr>
+    <tr><td><code>games.csv</code>, <code>move_results.csv</code>, <code>grasp_results.csv</code>, <code>cam/pp/</code></td><td>Logs and per-move photos / joint logs</td></tr>
+  </table>
+
+  <h2>5. Recording and test tools</h2>
+  <table>
+    <tr><th>Script</th><th>Role</th></tr>
+    <tr><td><code>ttt_teach_cells.py</code></td><td>Teach one release pose per cell by hand (<code>cell_poses.json</code>): seeds for the cell IK and the carry waypoint.</td></tr>
+    <tr><td><code>ttt_record_o.py</code></td><td>Record hand-guided O grasps (<code>o_demos/</code>): grip point on the ring wall, jaw opening, jaw reading while holding.</td></tr>
+    <tr><td><code>ttt_grip_test.py</code></td><td>N X pick-and-place trials exactly as in a game, compared with the self-play X moves (used for the rubber-tip test).</td></tr>
+  </table>
+  <p>The hand-guided X grasp demos in <code>grasp_demos/</code> were recorded earlier and are kept as data: they give the IK seed poses and
+    <code>PREFERRED_XY</code> (the median grasp position) used by <code>ttt_top_grasp.py</code>.</p>
+
+  <h2>6. Running it</h2>
+  <p>First copy the calibration data: <code>cp -r data/. .local-data/</code> (same arm, cameras and table layout).</p>
+  <pre class="term">.venv/bin/python scripts/ttt_play.py            # human vs robot (asks X or O)
+.venv/bin/python scripts/ttt_play_auto.py       # tags choose the robot's side
+.venv/bin/python scripts/ttt_selfplay.py 10     # self-play test, 10 games
+.venv/bin/python scripts/ttt_pick_place.py X 5  # one move: X into top-camera cell 5
+TTT_WRIST=0 ...                                 # turn off all wrist-camera steps</pre>
+</main>
+</body>
+</html>

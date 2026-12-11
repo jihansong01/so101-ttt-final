@@ -1,0 +1,19 @@
+{
+ "start_pose": [
+  -1.89,
+  -102.681,
+  49.978,
+  82.549,
+  5.934,
+  1.148
+ ],
+ "joints": [
+  "shoulder_pan",
+  "shoulder_lift",
+  "elbow_flex",
+  "wrist_flex",
+  "wrist_roll",
+  "gripper"
+ ],
+ "note": "Ready pose in LeRobot calibrated degrees. The arm homes here before every move and rests here at the end."
+}

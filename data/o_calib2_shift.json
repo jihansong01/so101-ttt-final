@@ -1,0 +1,8 @@
+{
+ "shift_m": [
+  -0.010063148501848373,
+  0.006169955423842563
+ ],
+ "source": "median offset of o_calib2 map vs o_calib points (o_calib2 pressed into the table), 2026-12-10",
+ "note": "halved 2026-12-10 (full shift over-corrected); full value in o_calib2_shift.before_half.json"
+}
